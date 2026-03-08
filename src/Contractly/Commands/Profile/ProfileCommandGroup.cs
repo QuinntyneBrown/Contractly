@@ -15,20 +15,20 @@ public class ProfileCommandGroup
 
         // --- show subcommand ---
         var showCommand = ProfileShowCommand.Create();
-        showCommand.SetHandler(async (InvocationContext context) =>
+        showCommand.SetHandler((InvocationContext context) =>
         {
             var console = context.Console;
-            context.ExitCode = await ProfileShowCommand.ExecuteAsync(storage, console);
+            context.ExitCode = ProfileShowCommand.Execute(storage, console);
         });
 
         // --- update subcommand ---
         var updateCommand = ProfileUpdateCommand.Create();
-        updateCommand.SetHandler(async (InvocationContext context) =>
+        updateCommand.SetHandler((InvocationContext context) =>
         {
             var console = context.Console;
             var result = context.ParseResult;
 
-            context.ExitCode = await ProfileUpdateCommand.ExecuteAsync(
+            context.ExitCode = ProfileUpdateCommand.Execute(
                 storage,
                 console,
                 name: result.GetValueForOption(ProfileUpdateCommand.NameOption),
@@ -46,12 +46,12 @@ public class ProfileCommandGroup
 
         // --- import subcommand ---
         var importCommand = ProfileImportCommand.Create();
-        importCommand.SetHandler(async (InvocationContext context) =>
+        importCommand.SetHandler((InvocationContext context) =>
         {
             var console = context.Console;
             var filePath = context.ParseResult.GetValueForOption(ProfileImportCommand.FileOption)!;
 
-            context.ExitCode = await ProfileImportCommand.ExecuteAsync(storage, console, filePath);
+            context.ExitCode = ProfileImportCommand.Execute(storage, console, filePath);
         });
 
         profileCommand.AddCommand(showCommand);

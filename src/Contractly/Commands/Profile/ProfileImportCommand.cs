@@ -26,7 +26,7 @@ public class ProfileImportCommand
         return command;
     }
 
-    public static async Task<int> ExecuteAsync(
+    public static int Execute(
         IStorageService storage,
         IConsole console,
         string filePath)
@@ -37,10 +37,10 @@ public class ProfileImportCommand
             return 1;
         }
 
-        var content = await File.ReadAllTextAsync(filePath);
+        var content = File.ReadAllText(filePath);
         var profile = ParseMarkdownResume(content);
 
-        await storage.SaveAsync(profile, "profile.json");
+        storage.Save("profile.json", profile);
         console.WriteLine("Profile imported successfully.");
 
         return 0;

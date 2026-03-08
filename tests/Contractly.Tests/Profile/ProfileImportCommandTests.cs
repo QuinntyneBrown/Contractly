@@ -150,12 +150,12 @@ C#, .NET, Azure, Docker, Kubernetes, SQL Server, React, TypeScript
     }
 
     [Fact]
-    public async Task ImportCommand_FileNotFound_ReturnsError()
+    public void ImportCommand_FileNotFound_ReturnsError()
     {
         var storage = new MockStorageService();
-        var console = new TestConsole();
+        var console = new FakeConsole();
 
-        var result = await ProfileImportCommand.ExecuteAsync(
+        var result = ProfileImportCommand.Execute(
             storage, console, "/nonexistent/path/resume.md");
 
         Assert.Equal(1, result);
@@ -163,27 +163,27 @@ C#, .NET, Azure, Docker, Kubernetes, SQL Server, React, TypeScript
     }
 
     [Fact]
-    public async Task ImportCommand_ValidFile_ImportsProfile()
+    public void ImportCommand_ValidFile_ImportsProfile()
     {
         var storage = new MockStorageService();
-        var console = new TestConsole();
+        var console = new FakeConsole();
 
         var tempFile = Path.GetTempFileName();
         try
         {
-            await File.WriteAllTextAsync(tempFile, @"**Test User**
+            File.WriteAllText(tempFile, @"**Test User**
 test@example.com | 555-111-2222 | Chicago, IL
 
 ## TECHNICAL SKILLS
 Go, Rust, Python
 ");
 
-            var result = await ProfileImportCommand.ExecuteAsync(storage, console, tempFile);
+            var result = ProfileImportCommand.Execute(storage, console, tempFile);
 
             Assert.Equal(0, result);
             Assert.Contains("Profile imported successfully", console.GetOutput());
 
-            var saved = storage.Get<Models.Profile>("profile.json");
+            var saved = storage.Get<Contractly.Models.Profile>("profile.json");
             Assert.NotNull(saved);
             Assert.Equal("Test User", saved.Name);
             Assert.Equal("test@example.com", saved.Email);

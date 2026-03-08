@@ -6,24 +6,24 @@ namespace Contractly.Tests.Profile;
 public class ProfileShowCommandTests
 {
     [Fact]
-    public async Task ShowCommand_NoProfile_ShowsNotConfiguredMessage()
+    public void ShowCommand_NoProfile_ShowsNotConfiguredMessage()
     {
         var storage = new MockStorageService();
-        var console = new TestConsole();
+        var console = new FakeConsole();
 
-        var result = await ProfileShowCommand.ExecuteAsync(storage, console);
+        var result = ProfileShowCommand.Execute(storage, console);
 
         Assert.Equal(0, result);
         Assert.Contains("No profile configured", console.GetOutput());
     }
 
     [Fact]
-    public async Task ShowCommand_WithProfile_DisplaysAllFields()
+    public void ShowCommand_WithProfile_DisplaysAllFields()
     {
         var storage = new MockStorageService();
-        var console = new TestConsole();
+        var console = new FakeConsole();
 
-        var profile = new Models.Profile
+        var profile = new Contractly.Models.Profile
         {
             Name = "John Smith",
             Email = "john@example.com",
@@ -40,7 +40,7 @@ public class ProfileShowCommandTests
         };
         storage.Seed("profile.json", profile);
 
-        var result = await ProfileShowCommand.ExecuteAsync(storage, console);
+        var result = ProfileShowCommand.Execute(storage, console);
         var output = console.GetOutput();
 
         Assert.Equal(0, result);
@@ -60,19 +60,19 @@ public class ProfileShowCommandTests
     }
 
     [Fact]
-    public async Task ShowCommand_PartialProfile_DisplaysOnlySetFields()
+    public void ShowCommand_PartialProfile_DisplaysOnlySetFields()
     {
         var storage = new MockStorageService();
-        var console = new TestConsole();
+        var console = new FakeConsole();
 
-        var profile = new Models.Profile
+        var profile = new Contractly.Models.Profile
         {
             Name = "Jane Doe",
             Email = "jane@example.com"
         };
         storage.Seed("profile.json", profile);
 
-        var result = await ProfileShowCommand.ExecuteAsync(storage, console);
+        var result = ProfileShowCommand.Execute(storage, console);
         var output = console.GetOutput();
 
         Assert.Equal(0, result);

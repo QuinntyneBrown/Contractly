@@ -9,34 +9,33 @@ public class MockStorageService : IStorageService
 {
     private readonly Dictionary<string, object> _store = new();
 
-    public Task<T?> LoadAsync<T>(string fileName) where T : class
+    public T? Load<T>(string name) where T : class
     {
-        if (_store.TryGetValue(fileName, out var value))
+        if (_store.TryGetValue(name, out var value))
         {
-            return Task.FromResult((T?)value);
+            return (T?)value;
         }
-        return Task.FromResult<T?>(null);
+        return null;
     }
 
-    public Task SaveAsync<T>(T data, string fileName) where T : class
+    public void Save<T>(string name, T data) where T : class
     {
-        _store[fileName] = data;
-        return Task.CompletedTask;
+        _store[name] = data;
     }
 
     /// <summary>
     /// Helper to pre-populate data for tests.
     /// </summary>
-    public void Seed<T>(string fileName, T data) where T : class
+    public void Seed<T>(string name, T data) where T : class
     {
-        _store[fileName] = data;
+        _store[name] = data;
     }
 
     /// <summary>
     /// Helper to retrieve stored data for assertion.
     /// </summary>
-    public T? Get<T>(string fileName) where T : class
+    public T? Get<T>(string name) where T : class
     {
-        return _store.TryGetValue(fileName, out var value) ? (T)value : null;
+        return _store.TryGetValue(name, out var value) ? (T)value : null;
     }
 }

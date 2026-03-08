@@ -1,4 +1,8 @@
 using System.CommandLine;
+using Microsoft.Extensions.DependencyInjection;
+using Contractly.Commands.Apply;
+using Contractly.Commands.Profile;
+using Contractly.Services;
 
 namespace Contractly.Commands;
 
@@ -11,11 +15,13 @@ public static class CommandRegistration
     {
         var rootCommand = new RootCommand("Contractly - Smart contract clause management CLI");
 
+        var storage = serviceProvider.GetRequiredService<IStorageService>();
+
         rootCommand.AddCommand(CreateSearchCommand());
         rootCommand.AddCommand(CreateMatchCommand());
-        rootCommand.AddCommand(CreateProfileCommand());
+        rootCommand.AddCommand(ProfileCommandGroup.Create(storage));
         rootCommand.AddCommand(CreateWatchCommand());
-        rootCommand.AddCommand(CreateApplyCommand());
+        rootCommand.AddCommand(ApplyCommandGroup.Create(storage));
 
         return rootCommand;
     }
@@ -40,32 +46,12 @@ public static class CommandRegistration
         return command;
     }
 
-    private static Command CreateProfileCommand()
-    {
-        var command = new Command("profile", "Manage user profiles and preferences");
-        command.SetHandler(() =>
-        {
-            Console.WriteLine("Profile command executed.");
-        });
-        return command;
-    }
-
     private static Command CreateWatchCommand()
     {
         var command = new Command("watch", "Watch for contract changes");
         command.SetHandler(() =>
         {
             Console.WriteLine("Watch command executed.");
-        });
-        return command;
-    }
-
-    private static Command CreateApplyCommand()
-    {
-        var command = new Command("apply", "Apply contract clause modifications");
-        command.SetHandler(() =>
-        {
-            Console.WriteLine("Apply command executed.");
         });
         return command;
     }

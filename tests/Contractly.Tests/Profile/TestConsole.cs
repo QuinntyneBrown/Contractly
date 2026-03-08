@@ -5,16 +5,16 @@ namespace Contractly.Tests.Profile;
 
 /// <summary>
 /// A test console that captures output for assertions.
+/// Named FakeConsole to avoid conflict with System.CommandLine.IO.TestConsole.
 /// </summary>
-public class TestConsole : IConsole
+public class FakeConsole : IConsole
 {
-    private readonly TestStreamWriter _out = new();
-    private readonly TestStreamWriter _error = new();
+    private readonly FakeStreamWriter _out = new();
+    private readonly FakeStreamWriter _error = new();
 
     public IStandardStreamWriter Out => _out;
     public IStandardStreamWriter Error => _error;
 
-    // IConsole requires IsOutputRedirected/IsErrorRedirected/IsInputRedirected in some versions
     public bool IsOutputRedirected => true;
     public bool IsErrorRedirected => true;
     public bool IsInputRedirected => true;
@@ -22,7 +22,7 @@ public class TestConsole : IConsole
     public string GetOutput() => _out.ToString();
     public string GetErrorOutput() => _error.ToString();
 
-    private class TestStreamWriter : IStandardStreamWriter
+    private class FakeStreamWriter : IStandardStreamWriter
     {
         private readonly System.Text.StringBuilder _sb = new();
 

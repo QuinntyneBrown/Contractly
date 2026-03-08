@@ -67,7 +67,7 @@ public static class ApplyCommandGroup
         return command;
     }
 
-    internal static int ExecuteAdd(
+    public static int ExecuteAdd(
         IStorageService storage,
         IConsole console,
         string company,
@@ -134,7 +134,7 @@ public static class ApplyCommandGroup
         return command;
     }
 
-    internal static int ExecuteList(
+    public static int ExecuteList(
         IStorageService storage,
         IConsole console,
         string? statusFilter,
@@ -232,7 +232,7 @@ public static class ApplyCommandGroup
         return command;
     }
 
-    internal static int ExecuteUpdate(
+    public static int ExecuteUpdate(
         IStorageService storage,
         IConsole console,
         string id,
@@ -291,7 +291,7 @@ public static class ApplyCommandGroup
         return command;
     }
 
-    internal static int ExecuteStats(
+    public static int ExecuteStats(
         IStorageService storage,
         IConsole console)
     {

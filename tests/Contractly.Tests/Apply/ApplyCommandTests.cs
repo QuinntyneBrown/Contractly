@@ -1,8 +1,8 @@
 using System.CommandLine;
-using System.CommandLine.IO;
 using Contractly.Commands.Apply;
 using Contractly.Models;
 using Contractly.Services;
+using Contractly.Tests.Profile;
 
 namespace Contractly.Tests.Apply;
 
@@ -13,19 +13,18 @@ internal class InMemoryStorageService : IStorageService
 {
     private readonly Dictionary<string, object> _store = new();
 
-    public Task<T?> LoadAsync<T>(string fileName) where T : class
+    public T? Load<T>(string name) where T : class
     {
-        if (_store.TryGetValue(fileName, out var data))
+        if (_store.TryGetValue(name, out var data))
         {
-            return Task.FromResult((T?)data);
+            return (T?)data;
         }
-        return Task.FromResult<T?>(null);
+        return null;
     }
 
-    public Task SaveAsync<T>(T data, string fileName) where T : class
+    public void Save<T>(string name, T data) where T : class
     {
-        _store[fileName] = data;
-        return Task.CompletedTask;
+        _store[name] = data;
     }
 }
 
@@ -37,9 +36,9 @@ public class ApplyCommandTests
     // ── Add Command Tests ────────────────────────────────────────────────
 
     [Fact]
-    public async Task Add_CreatesApplicationWithRequiredFields()
+    public void Add_CreatesApplicationWithRequiredFields()
     {
-        var result = await ApplyCommandGroup.ExecuteAddAsync(
+        var result = ApplyCommandGroup.ExecuteAdd(
             _storage, _console,
             company: "Acme Corp",
             role: "Developer",
@@ -48,7 +47,7 @@ public class ApplyCommandTests
 
         Assert.Equal(0, result);
 
-        var store = await _storage.LoadAsync<ApplicationStore>("applications.json");
+        var store = _storage.Load<ApplicationStore>("applications.json");
         Assert.NotNull(store);
         Assert.Single(store!.Applications);
 
@@ -61,9 +60,9 @@ public class ApplyCommandTests
     }
 
     [Fact]
-    public async Task Add_CreatesApplicationWithAllOptionalFields()
+    public void Add_CreatesApplicationWithAllOptionalFields()
     {
-        var result = await ApplyCommandGroup.ExecuteAddAsync(
+        var result = ApplyCommandGroup.ExecuteAdd(
             _storage, _console,
             company: "BigCo",
             role: "Senior Engineer",
@@ -75,7 +74,7 @@ public class ApplyCommandTests
 
         Assert.Equal(0, result);
 
-        var store = await _storage.LoadAsync<ApplicationStore>("applications.json");
+        var store = _storage.Load<ApplicationStore>("applications.json");
         var app = store!.Applications[0];
         Assert.Equal("Referred by friend", app.Notes);
         Assert.Equal("https://bigco.com/jobs/42", app.Url);
@@ -85,24 +84,24 @@ public class ApplyCommandTests
     }
 
     [Fact]
-    public async Task Add_MultipleApplications_AllPersisted()
+    public void Add_MultipleApplications_AllPersisted()
     {
-        await ApplyCommandGroup.ExecuteAddAsync(
+        ApplyCommandGroup.ExecuteAdd(
             _storage, _console, "Company A", "Role A",
             null, null, null, null, null);
 
-        await ApplyCommandGroup.ExecuteAddAsync(
+        ApplyCommandGroup.ExecuteAdd(
             _storage, _console, "Company B", "Role B",
             null, null, null, null, null);
 
-        var store = await _storage.LoadAsync<ApplicationStore>("applications.json");
+        var store = _storage.Load<ApplicationStore>("applications.json");
         Assert.Equal(2, store!.Applications.Count);
     }
 
     [Fact]
-    public async Task Add_OutputContainsCompanyAndRole()
+    public void Add_OutputContainsCompanyAndRole()
     {
-        await ApplyCommandGroup.ExecuteAddAsync(
+        ApplyCommandGroup.ExecuteAdd(
             _storage, _console,
             "TestCorp", "Tester",
             null, null, null, null, null);
@@ -116,9 +115,9 @@ public class ApplyCommandTests
     // ── List Command Tests ───────────────────────────────────────────────
 
     [Fact]
-    public async Task List_NoApplications_ShowsEmptyMessage()
+    public void List_NoApplications_ShowsEmptyMessage()
     {
-        var result = await ApplyCommandGroup.ExecuteListAsync(
+        var result = ApplyCommandGroup.ExecuteList(
             _storage, _console, null, null, null);
 
         Assert.Equal(0, result);
@@ -126,11 +125,11 @@ public class ApplyCommandTests
     }
 
     [Fact]
-    public async Task List_ShowsAllApplications()
+    public void List_ShowsAllApplications()
     {
-        await SeedApplications();
+        SeedApplications();
 
-        var result = await ApplyCommandGroup.ExecuteListAsync(
+        var result = ApplyCommandGroup.ExecuteList(
             _storage, _console, null, null, null);
 
         Assert.Equal(0, result);
@@ -141,11 +140,11 @@ public class ApplyCommandTests
     }
 
     [Fact]
-    public async Task List_FilterByStatus_ReturnsMatching()
+    public void List_FilterByStatus_ReturnsMatching()
     {
-        await SeedApplications();
+        SeedApplications();
 
-        var result = await ApplyCommandGroup.ExecuteListAsync(
+        var result = ApplyCommandGroup.ExecuteList(
             _storage, _console, "Interviewing", null, null);
 
         Assert.Equal(0, result);
@@ -155,9 +154,9 @@ public class ApplyCommandTests
     }
 
     [Fact]
-    public async Task List_FilterByInvalidStatus_ReturnsError()
+    public void List_FilterByInvalidStatus_ReturnsError()
     {
-        var result = await ApplyCommandGroup.ExecuteListAsync(
+        var result = ApplyCommandGroup.ExecuteList(
             _storage, _console, "InvalidStatus", null, null);
 
         Assert.Equal(1, result);
@@ -165,11 +164,11 @@ public class ApplyCommandTests
     }
 
     [Fact]
-    public async Task List_FilterByCompany_ReturnsMatching()
+    public void List_FilterByCompany_ReturnsMatching()
     {
-        await SeedApplications();
+        SeedApplications();
 
-        var result = await ApplyCommandGroup.ExecuteListAsync(
+        var result = ApplyCommandGroup.ExecuteList(
             _storage, _console, null, "acme", null);
 
         Assert.Equal(0, result);
@@ -179,11 +178,11 @@ public class ApplyCommandTests
     }
 
     [Fact]
-    public async Task List_FilterBySince_ReturnsMatchingDates()
+    public void List_FilterBySince_ReturnsMatchingDates()
     {
-        await SeedApplications();
+        SeedApplications();
 
-        var result = await ApplyCommandGroup.ExecuteListAsync(
+        var result = ApplyCommandGroup.ExecuteList(
             _storage, _console, null, null, DateTime.UtcNow.Date);
 
         Assert.Equal(0, result);
@@ -195,29 +194,29 @@ public class ApplyCommandTests
     // ── Update Command Tests ────────────────────────────────────────────
 
     [Fact]
-    public async Task Update_ValidIdAndStatus_UpdatesApplication()
+    public void Update_ValidIdAndStatus_UpdatesApplication()
     {
-        await SeedSingleApplication();
-        var store = await _storage.LoadAsync<ApplicationStore>("applications.json");
+        SeedSingleApplication();
+        var store = _storage.Load<ApplicationStore>("applications.json");
         var id = store!.Applications[0].Id.ToString();
 
-        var result = await ApplyCommandGroup.ExecuteUpdateAsync(
+        var result = ApplyCommandGroup.ExecuteUpdate(
             _storage, _console, id[..8], "Interviewing", null);
 
         Assert.Equal(0, result);
 
-        store = await _storage.LoadAsync<ApplicationStore>("applications.json");
+        store = _storage.Load<ApplicationStore>("applications.json");
         Assert.Equal(ApplicationStatus.Interviewing, store!.Applications[0].Status);
     }
 
     [Fact]
-    public async Task Update_InvalidStatus_ReturnsError()
+    public void Update_InvalidStatus_ReturnsError()
     {
-        await SeedSingleApplication();
-        var store = await _storage.LoadAsync<ApplicationStore>("applications.json");
+        SeedSingleApplication();
+        var store = _storage.Load<ApplicationStore>("applications.json");
         var id = store!.Applications[0].Id.ToString();
 
-        var result = await ApplyCommandGroup.ExecuteUpdateAsync(
+        var result = ApplyCommandGroup.ExecuteUpdate(
             _storage, _console, id[..8], "Bogus", null);
 
         Assert.Equal(1, result);
@@ -225,11 +224,11 @@ public class ApplyCommandTests
     }
 
     [Fact]
-    public async Task Update_NonexistentId_ReturnsError()
+    public void Update_NonexistentId_ReturnsError()
     {
-        await SeedSingleApplication();
+        SeedSingleApplication();
 
-        var result = await ApplyCommandGroup.ExecuteUpdateAsync(
+        var result = ApplyCommandGroup.ExecuteUpdate(
             _storage, _console, "00000000", "Interviewing", null);
 
         Assert.Equal(1, result);
@@ -237,23 +236,23 @@ public class ApplyCommandTests
     }
 
     [Fact]
-    public async Task Update_WithNotes_AppendsNotes()
+    public void Update_WithNotes_AppendsNotes()
     {
-        await SeedSingleApplication();
-        var store = await _storage.LoadAsync<ApplicationStore>("applications.json");
+        SeedSingleApplication();
+        var store = _storage.Load<ApplicationStore>("applications.json");
         var id = store!.Applications[0].Id.ToString();
 
         // First update with notes
-        await ApplyCommandGroup.ExecuteUpdateAsync(
+        ApplyCommandGroup.ExecuteUpdate(
             _storage, _console, id[..8], "Interviewing", "First round done");
 
-        store = await _storage.LoadAsync<ApplicationStore>("applications.json");
+        store = _storage.Load<ApplicationStore>("applications.json");
         Assert.Equal("Initial notes" + Environment.NewLine + "First round done",
             store!.Applications[0].Notes);
     }
 
     [Fact]
-    public async Task Update_WithNotes_WhenNoExistingNotes_SetsNotes()
+    public void Update_WithNotes_WhenNoExistingNotes_SetsNotes()
     {
         // Seed an application with no notes
         var store = new ApplicationStore();
@@ -266,34 +265,34 @@ public class ApplyCommandTests
             Status = ApplicationStatus.Applied,
             Notes = null
         });
-        await _storage.SaveAsync(store, "applications.json");
+        _storage.Save("applications.json", store);
 
         var id = store.Applications[0].Id.ToString();
 
-        await ApplyCommandGroup.ExecuteUpdateAsync(
+        ApplyCommandGroup.ExecuteUpdate(
             _storage, _console, id[..8], "Interviewing", "New note");
 
-        store = await _storage.LoadAsync<ApplicationStore>("applications.json");
+        store = _storage.Load<ApplicationStore>("applications.json");
         Assert.Equal("New note", store!.Applications[0].Notes);
     }
 
     // ── Stats Command Tests ─────────────────────────────────────────────
 
     [Fact]
-    public async Task Stats_NoApplications_ShowsEmptyMessage()
+    public void Stats_NoApplications_ShowsEmptyMessage()
     {
-        var result = await ApplyCommandGroup.ExecuteStatsAsync(_storage, _console);
+        var result = ApplyCommandGroup.ExecuteStats(_storage, _console);
 
         Assert.Equal(0, result);
         Assert.Contains("No applications tracked", _console.Out.ToString()!);
     }
 
     [Fact]
-    public async Task Stats_ShowsTotalCount()
+    public void Stats_ShowsTotalCount()
     {
-        await SeedApplications();
+        SeedApplications();
 
-        var result = await ApplyCommandGroup.ExecuteStatsAsync(_storage, _console);
+        var result = ApplyCommandGroup.ExecuteStats(_storage, _console);
 
         Assert.Equal(0, result);
         var output = _console.Out.ToString()!;
@@ -302,11 +301,11 @@ public class ApplyCommandTests
     }
 
     [Fact]
-    public async Task Stats_ShowsStatusBreakdown()
+    public void Stats_ShowsStatusBreakdown()
     {
-        await SeedApplications();
+        SeedApplications();
 
-        await ApplyCommandGroup.ExecuteStatsAsync(_storage, _console);
+        ApplyCommandGroup.ExecuteStats(_storage, _console);
 
         var output = _console.Out.ToString()!;
         Assert.Contains("By Status:", output);
@@ -315,7 +314,7 @@ public class ApplyCommandTests
     }
 
     [Fact]
-    public async Task Stats_ShowsSuccessRate()
+    public void Stats_ShowsSuccessRate()
     {
         // Create apps with decided statuses
         var store = new ApplicationStore();
@@ -337,9 +336,9 @@ public class ApplyCommandTests
             DateApplied = DateTime.UtcNow.Date,
             Status = ApplicationStatus.Rejected
         });
-        await _storage.SaveAsync(store, "applications.json");
+        _storage.Save("applications.json", store);
 
-        await ApplyCommandGroup.ExecuteStatsAsync(_storage, _console);
+        ApplyCommandGroup.ExecuteStats(_storage, _console);
 
         var output = _console.Out.ToString()!;
         Assert.Contains("Success rate:", output);
@@ -348,11 +347,11 @@ public class ApplyCommandTests
     }
 
     [Fact]
-    public async Task Stats_ShowsThisWeekAndMonth()
+    public void Stats_ShowsThisWeekAndMonth()
     {
-        await SeedApplications();
+        SeedApplications();
 
-        await ApplyCommandGroup.ExecuteStatsAsync(_storage, _console);
+        ApplyCommandGroup.ExecuteStats(_storage, _console);
 
         var output = _console.Out.ToString()!;
         Assert.Contains("This week:", output);
@@ -384,7 +383,7 @@ public class ApplyCommandTests
 
     // ── Helpers ──────────────────────────────────────────────────────────
 
-    private async Task SeedSingleApplication()
+    private void SeedSingleApplication()
     {
         var store = new ApplicationStore();
         store.Applications.Add(new Application
@@ -396,10 +395,10 @@ public class ApplyCommandTests
             Status = ApplicationStatus.Applied,
             Notes = "Initial notes"
         });
-        await _storage.SaveAsync(store, "applications.json");
+        _storage.Save("applications.json", store);
     }
 
-    private async Task SeedApplications()
+    private void SeedApplications()
     {
         var store = new ApplicationStore();
         store.Applications.Add(new Application
@@ -426,6 +425,6 @@ public class ApplyCommandTests
             DateApplied = DateTime.UtcNow.Date.AddDays(-30),
             Status = ApplicationStatus.Rejected
         });
-        await _storage.SaveAsync(store, "applications.json");
+        _storage.Save("applications.json", store);
     }
 }

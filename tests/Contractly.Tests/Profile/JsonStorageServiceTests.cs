@@ -23,16 +23,16 @@ public class JsonStorageServiceTests : IDisposable
     }
 
     [Fact]
-    public async Task LoadAsync_FileDoesNotExist_ReturnsNull()
+    public void LoadAsync_FileDoesNotExist_ReturnsNull()
     {
-        var result = await _service.LoadAsync<Models.Profile>("nonexistent.json");
+        var result = _service.Load<Contractly.Models.Profile>("nonexistent.json");
         Assert.Null(result);
     }
 
     [Fact]
-    public async Task SaveAndLoad_RoundTrips_Correctly()
+    public void SaveAndLoad_RoundTrips_Correctly()
     {
-        var profile = new Models.Profile
+        var profile = new Contractly.Models.Profile
         {
             Name = "Test User",
             Email = "test@example.com",
@@ -44,8 +44,8 @@ public class JsonStorageServiceTests : IDisposable
             PreferredLocations = new List<string> { "NYC", "SF" }
         };
 
-        await _service.SaveAsync(profile, "profile.json");
-        var loaded = await _service.LoadAsync<Models.Profile>("profile.json");
+        _service.Save("profile.json", profile);
+        var loaded = _service.Load<Contractly.Models.Profile>("profile.json");
 
         Assert.NotNull(loaded);
         Assert.Equal("Test User", loaded.Name);
@@ -61,27 +61,27 @@ public class JsonStorageServiceTests : IDisposable
     }
 
     [Fact]
-    public async Task SaveAsync_CreatesDirectory_IfNotExists()
+    public void SaveAsync_CreatesDirectory_IfNotExists()
     {
         Assert.False(Directory.Exists(_testDir));
 
-        var profile = new Models.Profile { Name = "Test" };
-        await _service.SaveAsync(profile, "profile.json");
+        var profile = new Contractly.Models.Profile { Name = "Test" };
+        _service.Save("profile.json", profile);
 
         Assert.True(Directory.Exists(_testDir));
         Assert.True(File.Exists(Path.Combine(_testDir, "profile.json")));
     }
 
     [Fact]
-    public async Task SaveAsync_Overwrites_ExistingFile()
+    public void SaveAsync_Overwrites_ExistingFile()
     {
-        var profile1 = new Models.Profile { Name = "First" };
-        await _service.SaveAsync(profile1, "profile.json");
+        var profile1 = new Contractly.Models.Profile { Name = "First" };
+        _service.Save("profile.json", profile1);
 
-        var profile2 = new Models.Profile { Name = "Second" };
-        await _service.SaveAsync(profile2, "profile.json");
+        var profile2 = new Contractly.Models.Profile { Name = "Second" };
+        _service.Save("profile.json", profile2);
 
-        var loaded = await _service.LoadAsync<Models.Profile>("profile.json");
+        var loaded = _service.Load<Contractly.Models.Profile>("profile.json");
         Assert.NotNull(loaded);
         Assert.Equal("Second", loaded.Name);
     }
