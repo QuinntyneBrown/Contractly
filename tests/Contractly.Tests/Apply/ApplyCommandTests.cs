@@ -1,37 +1,14 @@
 using System.CommandLine;
 using Contractly.Commands.Apply;
 using Contractly.Models;
-using Contractly.Services;
 using Contractly.Tests.Profile;
 
 namespace Contractly.Tests.Apply;
 
-/// <summary>
-/// In-memory implementation of IStorageService for testing.
-/// </summary>
-internal class InMemoryStorageService : IStorageService
-{
-    private readonly Dictionary<string, object> _store = new();
-
-    public T? Load<T>(string name) where T : class
-    {
-        if (_store.TryGetValue(name, out var data))
-        {
-            return (T?)data;
-        }
-        return null;
-    }
-
-    public void Save<T>(string name, T data) where T : class
-    {
-        _store[name] = data;
-    }
-}
-
 public class ApplyCommandTests
 {
-    private readonly InMemoryStorageService _storage = new();
-    private readonly TestConsole _console = new();
+    private readonly MockStorageService _storage = new();
+    private readonly FakeConsole _console = new();
 
     // ── Add Command Tests ────────────────────────────────────────────────
 
@@ -106,7 +83,7 @@ public class ApplyCommandTests
             "TestCorp", "Tester",
             null, null, null, null, null);
 
-        var output = _console.Out.ToString()!;
+        var output = _console.GetOutput();
         Assert.Contains("TestCorp", output);
         Assert.Contains("Tester", output);
         Assert.Contains("Applied", output);
@@ -121,7 +98,7 @@ public class ApplyCommandTests
             _storage, _console, null, null, null);
 
         Assert.Equal(0, result);
-        Assert.Contains("No applications found", _console.Out.ToString()!);
+        Assert.Contains("No applications found", _console.GetOutput());
     }
 
     [Fact]
@@ -133,7 +110,7 @@ public class ApplyCommandTests
             _storage, _console, null, null, null);
 
         Assert.Equal(0, result);
-        var output = _console.Out.ToString()!;
+        var output = _console.GetOutput();
         Assert.Contains("Acme Corp", output);
         Assert.Contains("Beta Inc", output);
         Assert.Contains("Total: 3", output);
@@ -148,7 +125,7 @@ public class ApplyCommandTests
             _storage, _console, "Interviewing", null, null);
 
         Assert.Equal(0, result);
-        var output = _console.Out.ToString()!;
+        var output = _console.GetOutput();
         Assert.Contains("Beta Inc", output);
         Assert.Contains("Total: 1", output);
     }
@@ -160,7 +137,7 @@ public class ApplyCommandTests
             _storage, _console, "InvalidStatus", null, null);
 
         Assert.Equal(1, result);
-        Assert.Contains("Invalid status", _console.Out.ToString()!);
+        Assert.Contains("Invalid status", _console.GetOutput());
     }
 
     [Fact]
@@ -172,7 +149,7 @@ public class ApplyCommandTests
             _storage, _console, null, "acme", null);
 
         Assert.Equal(0, result);
-        var output = _console.Out.ToString()!;
+        var output = _console.GetOutput();
         Assert.Contains("Acme Corp", output);
         Assert.Contains("Total: 1", output);
     }
@@ -186,7 +163,7 @@ public class ApplyCommandTests
             _storage, _console, null, null, DateTime.UtcNow.Date);
 
         Assert.Equal(0, result);
-        var output = _console.Out.ToString()!;
+        var output = _console.GetOutput();
         // Only today's applications should show
         Assert.Contains("Total:", output);
     }
@@ -220,7 +197,7 @@ public class ApplyCommandTests
             _storage, _console, id[..8], "Bogus", null);
 
         Assert.Equal(1, result);
-        Assert.Contains("Invalid status", _console.Out.ToString()!);
+        Assert.Contains("Invalid status", _console.GetOutput());
     }
 
     [Fact]
@@ -232,7 +209,7 @@ public class ApplyCommandTests
             _storage, _console, "00000000", "Interviewing", null);
 
         Assert.Equal(1, result);
-        Assert.Contains("not found", _console.Out.ToString()!);
+        Assert.Contains("not found", _console.GetOutput());
     }
 
     [Fact]
@@ -242,7 +219,6 @@ public class ApplyCommandTests
         var store = _storage.Load<ApplicationStore>("applications.json");
         var id = store!.Applications[0].Id.ToString();
 
-        // First update with notes
         ApplyCommandGroup.ExecuteUpdate(
             _storage, _console, id[..8], "Interviewing", "First round done");
 
@@ -254,7 +230,6 @@ public class ApplyCommandTests
     [Fact]
     public void Update_WithNotes_WhenNoExistingNotes_SetsNotes()
     {
-        // Seed an application with no notes
         var store = new ApplicationStore();
         store.Applications.Add(new Application
         {
@@ -284,7 +259,7 @@ public class ApplyCommandTests
         var result = ApplyCommandGroup.ExecuteStats(_storage, _console);
 
         Assert.Equal(0, result);
-        Assert.Contains("No applications tracked", _console.Out.ToString()!);
+        Assert.Contains("No applications tracked", _console.GetOutput());
     }
 
     [Fact]
@@ -295,7 +270,7 @@ public class ApplyCommandTests
         var result = ApplyCommandGroup.ExecuteStats(_storage, _console);
 
         Assert.Equal(0, result);
-        var output = _console.Out.ToString()!;
+        var output = _console.GetOutput();
         Assert.Contains("Total applications:", output);
         Assert.Contains("3", output);
     }
@@ -307,7 +282,7 @@ public class ApplyCommandTests
 
         ApplyCommandGroup.ExecuteStats(_storage, _console);
 
-        var output = _console.Out.ToString()!;
+        var output = _console.GetOutput();
         Assert.Contains("By Status:", output);
         Assert.Contains("Applied", output);
         Assert.Contains("Interviewing", output);
@@ -316,7 +291,6 @@ public class ApplyCommandTests
     [Fact]
     public void Stats_ShowsSuccessRate()
     {
-        // Create apps with decided statuses
         var store = new ApplicationStore();
         store.Applications.Add(new Application
         {
@@ -340,7 +314,7 @@ public class ApplyCommandTests
 
         ApplyCommandGroup.ExecuteStats(_storage, _console);
 
-        var output = _console.Out.ToString()!;
+        var output = _console.GetOutput();
         Assert.Contains("Success rate:", output);
         Assert.Contains("33.3%", output);
         Assert.Contains("1/3", output);
@@ -353,7 +327,7 @@ public class ApplyCommandTests
 
         ApplyCommandGroup.ExecuteStats(_storage, _console);
 
-        var output = _console.Out.ToString()!;
+        var output = _console.GetOutput();
         Assert.Contains("This week:", output);
         Assert.Contains("This month:", output);
     }

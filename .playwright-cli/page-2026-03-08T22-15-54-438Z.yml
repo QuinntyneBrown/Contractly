@@ -1,0 +1,543 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - link "locations" [ref=e7] [cursor=pointer]:
+          - /url: /locations/
+        - link "contact us" [ref=e8] [cursor=pointer]:
+          - /url: /contact-us/
+        - list [ref=e9]:
+          - listitem [ref=e10]: EN
+          - listitem [ref=e11]:
+            - link "FR" [ref=e12] [cursor=pointer]:
+              - /url: /fr/jobs/
+      - generic [ref=e13]:
+        - link "randstad" [ref=e15] [cursor=pointer]:
+          - /url: /
+          - img "randstad" [ref=e16]
+        - navigation "main" [ref=e29]:
+          - list [ref=e30]:
+            - listitem [ref=e31]:
+              - button "find a job" [ref=e32]:
+                - text: find a job
+                - img [ref=e34]
+            - listitem [ref=e36]:
+              - button "for talent" [ref=e37]:
+                - text: for talent
+                - img [ref=e39]
+            - listitem [ref=e41]:
+              - button "for employers" [ref=e42]:
+                - text: for employers
+                - img [ref=e44]
+            - listitem [ref=e46]:
+              - button "randstad app" [ref=e47]:
+                - text: randstad app
+                - img [ref=e49]
+            - listitem [ref=e51]:
+              - button "salary guide 2026" [ref=e52]:
+                - text: salary guide 2026
+                - img [ref=e54]
+        - list [ref=e57]:
+          - listitem [ref=e58]:
+            - link "0" [ref=e59] [cursor=pointer]:
+              - /url: /my-randstad/favourites/
+              - img [ref=e61]
+              - generic [ref=e63]: "0"
+          - listitem [ref=e64]:
+            - button "my randstad" [ref=e65] [cursor=pointer]:
+              - img [ref=e67]
+              - generic [ref=e69]: my randstad
+    - generic [ref=e70]:
+      - generic [ref=e71]:
+        - navigation "breadcrumb" [ref=e74]:
+          - list [ref=e75]:
+            - listitem [ref=e76]:
+              - link "home" [ref=e77] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e78]: jobs
+        - form "search-form" [ref=e81]:
+          - generic [ref=e83]:
+            - searchbox "job title or keyword" [ref=e84]: .NET developer
+            - button "close" [ref=e440] [cursor=pointer]:
+              - text: clear
+              - img [ref=e442]
+          - generic [ref=e85]:
+            - generic [ref=e86]:
+              - textbox "city, state or postcode" [ref=e87]: Toronto, Ontario
+              - button "close" [ref=e452] [cursor=pointer]:
+                - text: clear
+                - img [ref=e454]
+              - list [ref=e88]
+            - generic [ref=e90]:
+              - generic [ref=e91]:
+                - checkbox "work from home jobs" [ref=e92]
+                - img [ref=e94] [cursor=pointer]
+              - generic [ref=e96] [cursor=pointer]: work from home jobs
+          - generic [ref=e98]:
+            - combobox "radius" [ref=e99]:
+              - option "10 km"
+              - option "25 km" [selected]
+              - option "50 km"
+              - option "100 km"
+            - generic:
+              - img
+          - button "search 0 jobs" [ref=e464] [cursor=pointer]: search 0 jobs
+      - generic [ref=e103]:
+        - heading "no results found" [level=2] [ref=e105]
+        - generic [ref=e106]:
+          - paragraph [ref=e107]: "We did not find any jobs with these filters. You may want to change your filter criteria to get more results. The following actions may help:"
+          - list [ref=e108]:
+            - listitem [ref=e109]: Consider removing some of the filters you have applied.
+            - listitem [ref=e110]: Have you searched for jobs in a specific location? Consider expanding the range around the location.
+            - listitem [ref=e111]: Change the job title or keywords and check if it was spelled correctly.
+      - generic [ref=e114]:
+        - img "illustration of an email being received" [ref=e116]
+        - generic [ref=e117]:
+          - heading "let similar jobs come to you" [level=2] [ref=e118]
+          - paragraph [ref=e119]: We will keep you updated when we have similar job postings.
+          - form "job-alerts-form" [ref=e120]:
+            - generic [ref=e122]:
+              - generic [ref=e123]:
+                - text: your email address
+                - superscript [ref=e124]: "*"
+              - textbox "your email address" [ref=e126]
+              - generic [ref=e127]: select frequency
+              - generic [ref=e128]:
+                - combobox "select frequency" [ref=e129]:
+                  - option "select frequency" [selected]
+                  - option "daily"
+                  - option "weekly"
+                  - option "monthly"
+                - generic:
+                  - img
+              - generic [ref=e131]:
+                - generic [ref=e132]:
+                  - checkbox "I consent to the use of my information for the purpose of sending me job alerts." [ref=e133]
+                  - img [ref=e135] [cursor=pointer]
+                - generic [ref=e137] [cursor=pointer]: I consent to the use of my information for the purpose of sending me job alerts.
+              - button "submit" [ref=e138] [cursor=pointer]:
+                - generic [ref=e139]: submit
+                - img [ref=e141]
+      - generic [ref=e144]:
+        - heading "browse jobs" [level=2] [ref=e146]
+        - generic [ref=e148]:
+          - generic [ref=e149]:
+            - button "administration":
+              - generic: administration
+            - list [ref=e151]:
+              - listitem [ref=e152]:
+                - link [ref=e153] [cursor=pointer]:
+                  - /url: /jobs/q-admin/
+                  - text: admin
+              - listitem [ref=e154]:
+                - link [ref=e155] [cursor=pointer]:
+                  - /url: /jobs/q-data-entry/
+                  - text: data entry
+              - listitem [ref=e156]:
+                - link [ref=e157] [cursor=pointer]:
+                  - /url: /jobs/q-government/
+                  - text: government
+              - listitem [ref=e158]:
+                - link [ref=e159] [cursor=pointer]:
+                  - /url: /jobs/q-office-administrator/
+                  - text: office administrator
+              - listitem [ref=e160]:
+                - link [ref=e161] [cursor=pointer]:
+                  - /url: /jobs/q-office-manager/
+                  - text: office manager
+              - listitem [ref=e162]: show more (+)
+          - generic [ref=e163]:
+            - button "construction":
+              - generic: construction
+            - list [ref=e165]:
+              - listitem [ref=e166]:
+                - link [ref=e167] [cursor=pointer]:
+                  - /url: /jobs/q-building-maintenance/
+                  - text: building maintenance
+              - listitem [ref=e168]:
+                - link [ref=e169] [cursor=pointer]:
+                  - /url: /jobs/q-construction-manager/
+                  - text: construction manager
+              - listitem [ref=e170]:
+                - link [ref=e171] [cursor=pointer]:
+                  - /url: /jobs/q-electrician/
+                  - text: electrician
+              - listitem [ref=e172]:
+                - link [ref=e173] [cursor=pointer]:
+                  - /url: /jobs/q-logistics-manager/
+                  - text: logistics manager
+              - listitem [ref=e174]:
+                - link [ref=e175] [cursor=pointer]:
+                  - /url: /jobs/q-maintenance-technician/
+                  - text: maintenance technician
+              - listitem [ref=e176]: show more (+)
+          - generic [ref=e177]:
+            - button "finance":
+              - generic: finance
+            - list [ref=e179]:
+              - listitem [ref=e180]:
+                - link [ref=e181] [cursor=pointer]:
+                  - /url: /jobs/q-accounting-clerk/
+                  - text: accounting clerk
+              - listitem [ref=e182]:
+                - link [ref=e183] [cursor=pointer]:
+                  - /url: /jobs/q-accounting-manager/
+                  - text: accounting manager
+              - listitem [ref=e184]:
+                - link [ref=e185] [cursor=pointer]:
+                  - /url: /jobs/q-accounts-payable/
+                  - text: accounts payable
+              - listitem [ref=e186]:
+                - link [ref=e187] [cursor=pointer]:
+                  - /url: /jobs/q-accounts-receivable/
+                  - text: accounts receivable
+              - listitem [ref=e188]:
+                - link [ref=e189] [cursor=pointer]:
+                  - /url: /jobs/q-auditor/
+                  - text: auditor
+              - listitem [ref=e190]: show more (+)
+          - generic [ref=e191]:
+            - button "healthcare":
+              - generic: healthcare
+            - list [ref=e193]:
+              - listitem [ref=e194]:
+                - link [ref=e195] [cursor=pointer]:
+                  - /url: /jobs/q-hospital/
+                  - text: hospital
+              - listitem [ref=e196]:
+                - link [ref=e197] [cursor=pointer]:
+                  - /url: /jobs/q-nurse/
+                  - text: nurse
+              - listitem [ref=e198]:
+                - link [ref=e199] [cursor=pointer]:
+                  - /url: /jobs/q-pharmaceutical/
+                  - text: pharmaceutical
+              - listitem [ref=e200]:
+                - link [ref=e201] [cursor=pointer]:
+                  - /url: /jobs/q-pharmacist/
+                  - text: pharmacist
+          - generic [ref=e202]:
+            - button "IT":
+              - generic: IT
+            - list [ref=e204]:
+              - listitem [ref=e205]:
+                - link [ref=e206] [cursor=pointer]:
+                  - /url: /jobs/q-administrator/
+                  - text: administrator
+              - listitem [ref=e207]:
+                - link [ref=e208] [cursor=pointer]:
+                  - /url: /jobs/q-analyst/
+                  - text: analyst
+              - listitem [ref=e209]:
+                - link [ref=e210] [cursor=pointer]:
+                  - /url: /jobs/q-cyber-security/
+                  - text: cyber security
+              - listitem [ref=e211]:
+                - link [ref=e212] [cursor=pointer]:
+                  - /url: /jobs/q-data-analyst/
+                  - text: data analyst
+              - listitem [ref=e213]:
+                - link [ref=e214] [cursor=pointer]:
+                  - /url: /jobs/q-design-engineer/
+                  - text: design engineer
+              - listitem [ref=e215]: show more (+)
+          - generic [ref=e216]:
+            - button "marketing":
+              - generic: marketing
+            - list [ref=e218]:
+              - listitem [ref=e219]:
+                - link [ref=e220] [cursor=pointer]:
+                  - /url: /jobs/q-advertising/
+                  - text: advertising
+              - listitem [ref=e221]:
+                - link [ref=e222] [cursor=pointer]:
+                  - /url: /jobs/q-digital-marketing/
+                  - text: digital marketing
+              - listitem [ref=e223]:
+                - link [ref=e224] [cursor=pointer]:
+                  - /url: /jobs/q-marketing-manager/
+                  - text: marketing manager
+              - listitem [ref=e225]:
+                - link [ref=e226] [cursor=pointer]:
+                  - /url: /jobs/q-media/
+                  - text: media
+              - listitem [ref=e227]:
+                - link [ref=e228] [cursor=pointer]:
+                  - /url: /jobs/q-research/
+                  - text: research
+              - listitem [ref=e229]: show more (+)
+          - generic [ref=e230]:
+            - button "production":
+              - generic: production
+            - list [ref=e232]:
+              - listitem [ref=e233]:
+                - link [ref=e234] [cursor=pointer]:
+                  - /url: /jobs/q-assembler/
+                  - text: assembler
+              - listitem [ref=e235]:
+                - link [ref=e236] [cursor=pointer]:
+                  - /url: /jobs/q-cleaner/
+                  - text: cleaner
+              - listitem [ref=e237]:
+                - link [ref=e238] [cursor=pointer]:
+                  - /url: /jobs/q-driver/
+                  - text: driver
+              - listitem [ref=e239]:
+                - link [ref=e240] [cursor=pointer]:
+                  - /url: /jobs/q-forklift-operator/
+                  - text: forklift operator
+              - listitem [ref=e241]:
+                - link [ref=e242] [cursor=pointer]:
+                  - /url: /jobs/q-janitor/
+                  - text: janitor
+              - listitem [ref=e243]: show more (+)
+          - generic [ref=e244]:
+            - button "sales":
+              - generic: sales
+            - list [ref=e246]:
+              - listitem [ref=e247]:
+                - link [ref=e248] [cursor=pointer]:
+                  - /url: /jobs/q-buyer/
+                  - text: buyer
+              - listitem [ref=e249]:
+                - link [ref=e250] [cursor=pointer]:
+                  - /url: /jobs/q-call-centre/
+                  - text: call centre
+              - listitem [ref=e251]:
+                - link [ref=e252] [cursor=pointer]:
+                  - /url: /jobs/q-customer-service/
+                  - text: customer service
+              - listitem [ref=e253]:
+                - link [ref=e254] [cursor=pointer]:
+                  - /url: /jobs/q-sales-manager/
+                  - text: sales manager
+              - listitem [ref=e255]:
+                - link [ref=e256] [cursor=pointer]:
+                  - /url: /jobs/q-sales-representative/
+                  - text: sales representative
+  - contentinfo [ref=e257]:
+    - generic [ref=e258]:
+      - generic [ref=e259]:
+        - list [ref=e261]:
+          - listitem [ref=e262]:
+            - generic:
+              - generic: find a job
+            - list [ref=e264]:
+              - listitem [ref=e265]:
+                - link "submit your resume" [ref=e266] [cursor=pointer]:
+                  - /url: /job-seeker/submit-your-resume/
+              - listitem [ref=e267]:
+                - link "randstad app" [ref=e268] [cursor=pointer]:
+                  - /url: /randstad-app/find-jobs/
+              - listitem [ref=e269]:
+                - link "business administration jobs" [ref=e270] [cursor=pointer]:
+                  - /url: /jobs/s-administrative-support/
+              - listitem [ref=e271]:
+                - link "customer care jobs" [ref=e272] [cursor=pointer]:
+                  - /url: /jobs/s-contact-centre-and-customer-care/
+              - listitem [ref=e273]:
+                - link "digital jobs" [ref=e274] [cursor=pointer]:
+                  - /url: /jobs/s-technologies/
+              - listitem [ref=e275]:
+                - link "engineering & design jobs" [ref=e276] [cursor=pointer]:
+                  - /url: /jobs/s-engineering/
+              - listitem [ref=e277]:
+                - link "finance & accounting jobs" [ref=e278] [cursor=pointer]:
+                  - /url: /jobs/s-finance-and-accounting/
+              - listitem [ref=e279]:
+                - link "healthcare jobs" [ref=e280] [cursor=pointer]:
+                  - /url: /jobs/s-healthcare/
+              - listitem [ref=e281]:
+                - link "human resources jobs" [ref=e282] [cursor=pointer]:
+                  - /url: /jobs/s-human-resources/
+              - listitem [ref=e283]:
+                - link "industrial management jobs" [ref=e284] [cursor=pointer]:
+                  - /url: /jobs/s-industrial-management-professionals/
+              - listitem [ref=e285]:
+                - link "manufacturing & logistics jobs" [ref=e286] [cursor=pointer]:
+                  - /url: /jobs/s-industrial-support/
+              - listitem [ref=e287]:
+                - link "sales jobs" [ref=e288] [cursor=pointer]:
+                  - /url: /jobs/s-sales-and-marketing/
+              - listitem [ref=e289]:
+                - link "skilled trades jobs" [ref=e290] [cursor=pointer]:
+                  - /url: /jobs/s-skilled-trades-and-industrial-management/
+        - list [ref=e292]:
+          - listitem [ref=e293]:
+            - generic:
+              - generic: for talent
+            - list [ref=e295]:
+              - listitem [ref=e296]:
+                - link "meet a recruiter" [ref=e297] [cursor=pointer]:
+                  - /url: /job-seeker/meet-a-recruiter/
+              - listitem [ref=e298]:
+                - link "why work with us" [ref=e299] [cursor=pointer]:
+                  - /url: /job-seeker/why-work-with-randstad/
+              - listitem [ref=e300]:
+                - link "areas of expertise" [ref=e301] [cursor=pointer]:
+                  - /url: /job-seeker/explore-sectors/
+              - listitem [ref=e302]:
+                - link "career resources" [ref=e303] [cursor=pointer]:
+                  - /url: /job-seeker/career-resources/
+              - listitem [ref=e304]:
+                - link "best jobs 2026" [ref=e305] [cursor=pointer]:
+                  - /url: /job-seeker/best-jobs/
+              - listitem [ref=e306]:
+                - link "salary comparison tool" [ref=e307] [cursor=pointer]:
+                  - /url: /job-seeker/salary-comparison-tool/
+          - listitem [ref=e308]:
+            - generic:
+              - generic: jobs in your area
+            - list [ref=e310]:
+              - listitem [ref=e311]:
+                - link "jobs in toronto" [ref=e312] [cursor=pointer]:
+                  - /url: /jobs/ontario/toronto/
+              - listitem [ref=e313]:
+                - link "jobs in mississauga" [ref=e314] [cursor=pointer]:
+                  - /url: /jobs/ontario/mississauga/
+              - listitem [ref=e315]:
+                - link "jobs in montreal" [ref=e316] [cursor=pointer]:
+                  - /url: /jobs/quebec/montreal/
+              - listitem [ref=e317]:
+                - link "jobs in calgary" [ref=e318] [cursor=pointer]:
+                  - /url: /jobs/alberta/calgary/
+              - listitem [ref=e319]:
+                - link "remote jobs" [ref=e320] [cursor=pointer]:
+                  - /url: /jobs/remote/
+        - list [ref=e322]:
+          - listitem [ref=e323]:
+            - generic:
+              - generic: for employer
+            - list [ref=e325]:
+              - listitem [ref=e326]:
+                - link "contact sales" [ref=e327] [cursor=pointer]:
+                  - /url: /contact/business/
+              - listitem [ref=e328]:
+                - link "our specializations" [ref=e329] [cursor=pointer]:
+                  - /url: /employers/recruitment/
+              - listitem [ref=e330]:
+                - link "industries we serve" [ref=e331] [cursor=pointer]:
+                  - /url: /employers/industries/
+              - listitem [ref=e332]:
+                - link "workplace insights" [ref=e333] [cursor=pointer]:
+                  - /url: /employers/workplace-insights/
+              - listitem [ref=e334]:
+                - link "salary guide 2026" [ref=e335] [cursor=pointer]:
+                  - /url: /employers/salary-guide/
+              - listitem [ref=e336]:
+                - link "staffing solutions" [ref=e337] [cursor=pointer]:
+                  - /url: /employers/our-solutions/
+          - listitem [ref=e338]:
+            - generic:
+              - generic: our services
+            - list [ref=e340]:
+              - listitem [ref=e341]:
+                - link "temporary staffing" [ref=e342] [cursor=pointer]:
+                  - /url: /employers/our-solutions/temporary-recruitment/
+              - listitem [ref=e343]:
+                - link "permanent recruitment" [ref=e344] [cursor=pointer]:
+                  - /url: /employers/our-solutions/permanent-recruitment/
+              - listitem [ref=e345]:
+                - link "flexible to permanent staffing" [ref=e346] [cursor=pointer]:
+                  - /url: /employers/our-solutions/flexible-to-permanent-recruitment/
+              - listitem [ref=e347]:
+                - link "high volume & project hiring" [ref=e348] [cursor=pointer]:
+                  - /url: /employers/inhouse-services/
+              - listitem [ref=e349]:
+                - link "managed service programs" [ref=e350] [cursor=pointer]:
+                  - /url: /employers/enterprise/#talent_acquisition
+              - listitem [ref=e351]:
+                - link "recruitment process outsourcing" [ref=e352] [cursor=pointer]:
+                  - /url: /employers/enterprise/#talent_acquisition
+              - listitem [ref=e353]:
+                - link "advisory consulting" [ref=e354] [cursor=pointer]:
+                  - /url: /employers/enterprise/#advisory
+              - listitem [ref=e355]:
+                - link "talent transition" [ref=e356] [cursor=pointer]:
+                  - /url: /employers/enterprise/#talent_transition
+        - list [ref=e358]:
+          - listitem [ref=e359]:
+            - generic:
+              - generic: about us
+            - list [ref=e361]:
+              - listitem [ref=e362]:
+                - link "about randstad" [ref=e363] [cursor=pointer]:
+                  - /url: /about/
+              - listitem [ref=e364]:
+                - link "contact us" [ref=e365] [cursor=pointer]:
+                  - /url: /contact-us/
+              - listitem [ref=e366]:
+                - link "locations" [ref=e367] [cursor=pointer]:
+                  - /url: /locations/
+              - listitem [ref=e368]:
+                - link "careers at randstad" [ref=e369] [cursor=pointer]:
+                  - /url: /careers-at-randstad/
+              - listitem [ref=e370]:
+                - link "newsroom" [ref=e371] [cursor=pointer]:
+                  - /url: /newsroom/
+              - listitem [ref=e372]:
+                - link "social responsibility" [ref=e373] [cursor=pointer]:
+                  - /url: /about/social-responsibility/
+              - listitem [ref=e374]:
+                - link "employment equity" [ref=e375] [cursor=pointer]:
+                  - /url: /about/employment-equity/
+              - listitem [ref=e376]:
+                - link "accessibility" [ref=e377] [cursor=pointer]:
+                  - /url: /about/accessibility/
+              - listitem [ref=e378]:
+                - link "sitemap" [ref=e379] [cursor=pointer]:
+                  - /url: /sitemap/
+      - generic [ref=e380]:
+        - list [ref=e382]:
+          - listitem [ref=e383]:
+            - link "contact us" [ref=e384] [cursor=pointer]:
+              - /url: /contact-us/
+          - listitem [ref=e385]:
+            - link "fraud attempts by misuse brands" [ref=e386] [cursor=pointer]:
+              - /url: /be-aware/
+          - listitem [ref=e387]:
+            - link "misconduct reporting procedure" [ref=e388] [cursor=pointer]:
+              - /url: /about/misconduct-reporting-procedure/
+          - listitem [ref=e389]:
+            - link "privacy" [ref=e390] [cursor=pointer]:
+              - /url: /your-privacy-explained/
+          - listitem [ref=e391]:
+            - link "terms & conditions" [ref=e392] [cursor=pointer]:
+              - /url: /terms-and-conditions/
+        - list [ref=e393]:
+          - listitem [ref=e394]:
+            - link "linkedin" [ref=e395] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/randstadcanada
+              - img [ref=e397]
+          - listitem [ref=e399]:
+            - link "x" [ref=e400] [cursor=pointer]:
+              - /url: https://twitter.com/RandstadCanada
+              - img [ref=e402]
+          - listitem [ref=e404]:
+            - link "facebook" [ref=e405] [cursor=pointer]:
+              - /url: https://www.facebook.com/CanadaRandstad/
+              - img [ref=e407]
+          - listitem [ref=e409]:
+            - link "youtube" [ref=e410] [cursor=pointer]:
+              - /url: https://www.youtube.com/user/RandstadCanada
+              - img [ref=e412]
+          - listitem [ref=e414]:
+            - link "instagram" [ref=e415] [cursor=pointer]:
+              - /url: https://www.instagram.com/randstadcanada/
+              - img [ref=e417]
+          - listitem [ref=e419]:
+            - link "tiktok" [ref=e420] [cursor=pointer]:
+              - /url: https://www.tiktok.com/@randstadcanada
+              - img [ref=e422]
+        - paragraph [ref=e425]:
+          - text: Randstad Interim Inc. is a corporation formed under the federal laws of Canada. Our corporation number is 797878-2. Our permit number in Quebec is AP-2000610. Our registered office is at 11 King St W, Suite 1700, Toronto, ON M5H 4C7, Canada. RANDSTAD,
+          - img "home" [ref=e426]
+          - text: ", HUMAN FORWARD and SHAPING THE WORLD OF WORK are registered trademarks of Randstad N.V. © Randstad N.V. 2025"
+  - generic [ref=e446] [cursor=pointer]:
+    - button "customize" [ref=e448]
+    - text: customize
+  - region "Chat Widget" [ref=e450]:
+    - iframe [ref=e451]:
+      - button "Open live chat" [ref=f9e5]:
+        - img [ref=f9e8]
+        - img [ref=f9e15]

@@ -23,6 +23,9 @@ public static class Startup
 
         // Register services
         services.AddSingleton<IStorageService, JsonStorageService>();
+        services.AddSingleton<IJobSearchService, DefaultJobSearchService>();
+        services.AddSingleton<IMatchingService, MatchingService>();
+        services.AddSingleton<HttpClient>();
 
         return services.BuildServiceProvider();
     }

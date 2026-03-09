@@ -1,0 +1,339 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - link [ref=e3] [cursor=pointer]:
+      - /url: "#main-content"
+      - text: Skip to main content
+    - banner [ref=e4]:
+      - navigation [ref=e5]:
+        - link [ref=e6] [cursor=pointer]:
+          - /url: /?trk=public_jobs_nav-header-logo
+          - generic [ref=e7]: LinkedIn
+          - img [ref=e9]
+        - generic [ref=e20]:
+          - button [ref=e22] [cursor=pointer]:
+            - generic:
+              - img
+          - tabpanel [ref=e23]:
+            - search [ref=e24]:
+              - generic [ref=e25]:
+                - combobox [ref=e26]: Senior .NET Developer Contract
+                - button [ref=e27]:
+                  - generic [ref=e28]: Clear text
+                  - img [ref=e30]
+              - generic [ref=e34]:
+                - combobox [ref=e35]: Toronto
+                - button [ref=e36]:
+                  - generic [ref=e37]: Clear text
+                  - img [ref=e39]
+              - button [ref=e43] [cursor=pointer]:
+                - img [ref=e45]
+          - status [ref=e47]
+        - generic [ref=e48]:
+          - link [ref=e49] [cursor=pointer]:
+            - /url: https://www.linkedin.com/login?emailAddress=&fromSignIn=&fromSignIn=true&session_redirect=https%3A%2F%2Fwww.linkedin.com%2Fjobs%2Fsearch%2F%3Fkeywords%3DSenior%2520.NET%2520Developer%2520contract%26location%3DToronto%252C%2520Ontario%252C%2520Canada%26f_TPR%3Dr604800&trk=public_jobs_nav-header-signin
+            - text: Sign in
+          - link [ref=e50] [cursor=pointer]:
+            - /url: https://www.linkedin.com/signup/cold-join?source=jobs_registration&session_redirect=https%3A%2F%2Fwww.linkedin.com%2Fjobs%2Fsearch%2F%3Fkeywords%3DSenior%2520.NET%2520Developer%2520contract%26location%3DToronto%252C%2520Ontario%252C%2520Canada%26f_TPR%3Dr604800&trk=public_jobs_nav-header-join
+            - text: Join now
+    - list [ref=e56]:
+      - listitem [ref=e57]:
+        - button [ref=e60] [cursor=pointer]:
+          - text: 25 miles (40 km)
+          - img [ref=e62]
+      - listitem [ref=e64]:
+        - button [ref=e67] [cursor=pointer]:
+          - text: Past week
+          - img [ref=e69]
+      - listitem [ref=e71]:
+        - button [ref=e74] [cursor=pointer]:
+          - text: Company
+          - img [ref=e76]
+      - listitem [ref=e78]:
+        - button [ref=e81] [cursor=pointer]:
+          - text: Job type
+          - img [ref=e83]
+      - listitem [ref=e85]:
+        - button [ref=e88] [cursor=pointer]:
+          - text: Experience level
+          - img [ref=e90]
+      - listitem [ref=e92]:
+        - button [ref=e95] [cursor=pointer]:
+          - text: Location
+          - img [ref=e97]
+      - listitem [ref=e99]:
+        - button [ref=e102] [cursor=pointer]:
+          - text: Salary
+          - img [ref=e104]
+      - listitem [ref=e106]:
+        - button [ref=e109] [cursor=pointer]:
+          - text: Remote
+          - img [ref=e111]
+    - main [ref=e114]:
+      - generic [ref=e117]:
+        - generic [ref=e118]:
+          - img [ref=e120]
+          - generic [ref=e122]: Get notified when a new job is posted.
+        - generic [ref=e123]:
+          - button [ref=e124]
+          - generic [ref=e125]: Set alert
+      - heading [level=1] [ref=e127]: 10 Senior .NET Developer Contract Jobs in Toronto
+      - generic [ref=e128]:
+        - list [ref=e129]:
+          - listitem [ref=e130]:
+            - generic [ref=e131]:
+              - link [ref=e132] [cursor=pointer]:
+                - /url: https://ca.linkedin.com/jobs/view/senior-dotnet-developer-at-buzzclan-4380826291?position=1&pageNum=0&refId=vhzwY6mL0nnctTA9xJZcPg%3D%3D&trackingId=hwYNhwEJun4kgJwniPHipg%3D%3D
+                - generic [ref=e133]: Senior Dotnet Developer
+              - img [ref=e135]
+              - generic [ref=e136]:
+                - heading [level=3] [ref=e137]: Senior Dotnet Developer
+                - heading [level=4] [ref=e138]:
+                  - link [ref=e139] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/company/buzzclan-llc?trk=public_jobs_jserp-result_job-search-card-subtitle
+                    - text: BuzzClan
+                - generic [ref=e140]:
+                  - generic [ref=e141]: Toronto, Ontario, Canada
+                  - generic [ref=e142]:
+                    - img [ref=e144]
+                    - generic [ref=e146]: Actively Hiring
+                  - time [ref=e147]: 1 day ago
+          - listitem [ref=e148]:
+            - generic [ref=e149]:
+              - link [ref=e150] [cursor=pointer]:
+                - /url: https://ca.linkedin.com/jobs/view/rq10709-software-developer-senior-at-s-m-software-solutions-inc-4382672497?position=2&pageNum=0&refId=vhzwY6mL0nnctTA9xJZcPg%3D%3D&trackingId=d2p58sZhOld3%2FpdQzIZKgg%3D%3D
+                - generic [ref=e151]: RQ10709 - Software Developer - Senior
+              - img [ref=e153]
+              - generic [ref=e154]:
+                - heading [level=3] [ref=e155]: RQ10709 - Software Developer - Senior
+                - heading [level=4] [ref=e156]:
+                  - link [ref=e157] [cursor=pointer]:
+                    - /url: https://ca.linkedin.com/company/smsoftwaresolutionsinc?trk=public_jobs_jserp-result_job-search-card-subtitle
+                    - text: S M Software Solutions Inc
+                - generic [ref=e158]:
+                  - generic [ref=e159]: Toronto, Ontario, Canada
+                  - generic [ref=e160]:
+                    - img [ref=e162]
+                    - generic [ref=e164]: Be an early applicant
+                  - time [ref=e165]: 8 hours ago
+          - listitem [ref=e166]:
+            - generic [ref=e167]:
+              - link [ref=e168] [cursor=pointer]:
+                - /url: https://ca.linkedin.com/jobs/view/senior-software-developer-back-end-at-autodesk-4378884608?position=3&pageNum=0&refId=vhzwY6mL0nnctTA9xJZcPg%3D%3D&trackingId=ezlPO8Dd9aAd%2FO07iOd5dA%3D%3D
+                - generic [ref=e169]: Senior Software Developer (Back End)
+              - img [ref=e171]
+              - generic [ref=e172]:
+                - heading [level=3] [ref=e173]: Senior Software Developer (Back End)
+                - heading [level=4] [ref=e174]:
+                  - link [ref=e175] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/company/autodesk?trk=public_jobs_jserp-result_job-search-card-subtitle
+                    - text: Autodesk
+                - generic [ref=e176]:
+                  - generic [ref=e177]: Toronto, Ontario, Canada
+                  - generic [ref=e178]:
+                    - img [ref=e180]
+                    - generic [ref=e182]: Actively Hiring
+                  - time [ref=e183]: 5 days ago
+          - listitem [ref=e184]:
+            - generic [ref=e185]:
+              - link [ref=e186] [cursor=pointer]:
+                - /url: https://ca.linkedin.com/jobs/view/senior-software-engineer-product-ai-ai-powered-platform-at-andiamo-4381047971?position=4&pageNum=0&refId=vhzwY6mL0nnctTA9xJZcPg%3D%3D&trackingId=LaanA8ecImZympM96HPxdw%3D%3D
+                - generic [ref=e187]: Senior Software Engineer, Product AI - AI Powered Platform
+              - generic [ref=e189]:
+                - heading [level=3] [ref=e190]: Senior Software Engineer, Product AI - AI Powered Platform
+                - heading [level=4] [ref=e191]:
+                  - link [ref=e192] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/company/andiamo-partners?trk=public_jobs_jserp-result_job-search-card-subtitle
+                    - text: Andiamo
+                - generic [ref=e193]:
+                  - generic [ref=e194]: Toronto, Ontario, Canada
+                  - generic [ref=e197]: Be an early applicant
+                  - time [ref=e198]: 2 days ago
+          - listitem [ref=e199]:
+            - generic [ref=e200]:
+              - link [ref=e201] [cursor=pointer]:
+                - /url: https://ca.linkedin.com/jobs/view/senior-software-development-engineer-backend-evisort-ai-at-workday-4363160787?position=5&pageNum=0&refId=vhzwY6mL0nnctTA9xJZcPg%3D%3D&trackingId=Ar%2BQd5AQ5GmgDZ%2BEiLOdVA%3D%3D
+                - generic [ref=e202]: Senior Software Development Engineer (Backend) - Evisort AI
+              - generic [ref=e204]:
+                - heading [level=3] [ref=e205]: Senior Software Development Engineer (Backend) - Evisort AI
+                - heading [level=4] [ref=e206]:
+                  - link [ref=e207] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/company/workday?trk=public_jobs_jserp-result_job-search-card-subtitle
+                    - text: Workday
+                - generic [ref=e208]:
+                  - generic [ref=e209]: Greater Toronto Area, Canada
+                  - generic [ref=e212]: Actively Hiring
+                  - time [ref=e213]: 4 days ago
+          - listitem [ref=e214]:
+            - generic [ref=e215]:
+              - link [ref=e216] [cursor=pointer]:
+                - /url: https://ca.linkedin.com/jobs/view/sr-cyber-security-developer-transmit-security-at-rogers-communications-4372019705?position=6&pageNum=0&refId=vhzwY6mL0nnctTA9xJZcPg%3D%3D&trackingId=GvHJYTj91uNGbQUgJmH2Ww%3D%3D
+                - generic [ref=e217]: Sr. Cyber Security Developer - Transmit Security
+              - generic [ref=e219]:
+                - heading [level=3] [ref=e220]: Sr. Cyber Security Developer - Transmit Security
+                - heading [level=4] [ref=e221]:
+                  - link [ref=e222] [cursor=pointer]:
+                    - /url: https://ca.linkedin.com/company/rogers-communications?trk=public_jobs_jserp-result_job-search-card-subtitle
+                    - text: Rogers Communications
+                - generic [ref=e223]:
+                  - generic [ref=e224]: Toronto, Ontario, Canada
+                  - generic [ref=e227]: Be an early applicant
+                  - time [ref=e228]: 2 days ago
+          - listitem [ref=e229]:
+            - generic [ref=e230]:
+              - link [ref=e231] [cursor=pointer]:
+                - /url: https://ca.linkedin.com/jobs/view/sr-cyber-security-developer-transmit-security-at-rogers-communications-4372009851?position=7&pageNum=0&refId=vhzwY6mL0nnctTA9xJZcPg%3D%3D&trackingId=4HqdRM1rLSSbI7HWHvF9BA%3D%3D
+                - generic [ref=e232]: Sr. Cyber Security Developer - Transmit Security
+              - generic [ref=e234]:
+                - heading [level=3] [ref=e235]: Sr. Cyber Security Developer - Transmit Security
+                - heading [level=4] [ref=e236]:
+                  - link [ref=e237] [cursor=pointer]:
+                    - /url: https://ca.linkedin.com/company/rogers-communications?trk=public_jobs_jserp-result_job-search-card-subtitle
+                    - text: Rogers Communications
+                - generic [ref=e238]:
+                  - generic [ref=e239]: Brampton, Ontario, Canada
+                  - generic [ref=e242]: Be an early applicant
+                  - time [ref=e243]: 2 days ago
+          - listitem [ref=e244]:
+            - generic [ref=e245]:
+              - link [ref=e246] [cursor=pointer]:
+                - /url: https://ca.linkedin.com/jobs/view/dotnet-developer-at-resonaite-4370048064?position=8&pageNum=0&refId=vhzwY6mL0nnctTA9xJZcPg%3D%3D&trackingId=uXER3mKiOEyJtw8Vo8R%2Bfg%3D%3D
+                - generic [ref=e247]: Dotnet Developer
+              - generic [ref=e249]:
+                - heading [level=3] [ref=e250]: Dotnet Developer
+                - heading [level=4] [ref=e251]:
+                  - link [ref=e252] [cursor=pointer]:
+                    - /url: https://ca.linkedin.com/company/resonaite-inc?trk=public_jobs_jserp-result_job-search-card-subtitle
+                    - text: Resonaite
+                - generic [ref=e253]:
+                  - generic [ref=e254]: Toronto, Ontario, Canada
+                  - generic [ref=e257]: Actively Hiring
+                  - time [ref=e258]: 7 hours ago
+          - listitem [ref=e259]:
+            - generic [ref=e260]:
+              - link [ref=e261] [cursor=pointer]:
+                - /url: https://ca.linkedin.com/jobs/view/dotnet-developer-at-buzzclan-4380217034?position=9&pageNum=0&refId=vhzwY6mL0nnctTA9xJZcPg%3D%3D&trackingId=kqG5Y4Nsy5b9qbarOeeFGg%3D%3D
+                - generic [ref=e262]: Dotnet Developer
+              - generic [ref=e264]:
+                - heading [level=3] [ref=e265]: Dotnet Developer
+                - heading [level=4] [ref=e266]:
+                  - link [ref=e267] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/company/buzzclan-llc?trk=public_jobs_jserp-result_job-search-card-subtitle
+                    - text: BuzzClan
+                - generic [ref=e268]:
+                  - generic [ref=e269]: Toronto, Ontario, Canada
+                  - generic [ref=e272]: Actively Hiring
+                  - time [ref=e273]: 2 days ago
+          - listitem [ref=e274]:
+            - generic [ref=e275]:
+              - link [ref=e276] [cursor=pointer]:
+                - /url: https://ca.linkedin.com/jobs/view/senior-software-engineer-full-stack-backend-leaning-at-jerry-4378110150?position=10&pageNum=0&refId=vhzwY6mL0nnctTA9xJZcPg%3D%3D&trackingId=hSckVQOULiIi5be1h%2FTynQ%3D%3D
+                - generic [ref=e277]: Senior Software Engineer (Full Stack, Backend-leaning)
+              - generic [ref=e279]:
+                - heading [level=3] [ref=e280]: Senior Software Engineer (Full Stack, Backend-leaning)
+                - heading [level=4] [ref=e281]:
+                  - link [ref=e282] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/company/jerryinc?trk=public_jobs_jserp-result_job-search-card-subtitle
+                    - text: Jerry
+                - generic [ref=e283]:
+                  - generic [ref=e284]: Toronto, Ontario, Canada
+                  - time [ref=e285]: 6 days ago
+        - alert [ref=e286]:
+          - paragraph [ref=e288]: You've viewed all jobs for this search
+        - generic [ref=e289]:
+          - heading [level=3] [ref=e290]: Search similar titles
+          - list [ref=e291]:
+            - listitem [ref=e292]:
+              - link [ref=e293] [cursor=pointer]:
+                - /url: https://www.linkedin.com/jobs/dotnet-developer-jobs?trk=public_jobs_similar-title
+                - text: Dotnet Developer jobs
+            - listitem [ref=e294]:
+              - link [ref=e295] [cursor=pointer]:
+                - /url: https://www.linkedin.com/jobs/senior-system-analyst-jobs?trk=public_jobs_similar-title
+                - text: Senior System Analyst jobs
+            - listitem [ref=e296]:
+              - link [ref=e297] [cursor=pointer]:
+                - /url: https://www.linkedin.com/jobs/senior-developer-jobs?trk=public_jobs_similar-title
+                - text: Senior Developer jobs
+    - button [ref=e302] [cursor=pointer]: More searches
+    - contentinfo [ref=e304]:
+      - list [ref=e305]:
+        - listitem [ref=e306]:
+          - generic [ref=e307]: LinkedIn
+          - generic [ref=e309]: © 2026
+        - listitem [ref=e310]:
+          - link [ref=e311] [cursor=pointer]:
+            - /url: https://about.linkedin.com?trk=public_jobs_footer-about
+            - text: About
+        - listitem [ref=e312]:
+          - link [ref=e313] [cursor=pointer]:
+            - /url: https://www.linkedin.com/accessibility?trk=public_jobs_footer-accessibility
+            - text: Accessibility
+        - listitem [ref=e314]:
+          - link [ref=e315] [cursor=pointer]:
+            - /url: https://www.linkedin.com/legal/user-agreement?trk=public_jobs_footer-user-agreement
+            - text: User Agreement
+        - listitem [ref=e316]:
+          - link [ref=e317] [cursor=pointer]:
+            - /url: https://www.linkedin.com/legal/privacy-policy?trk=public_jobs_footer-privacy-policy
+            - text: Privacy Policy
+        - listitem [ref=e318]:
+          - link [ref=e319] [cursor=pointer]:
+            - /url: https://www.linkedin.com/legal/cookie-policy?trk=public_jobs_footer-cookie-policy
+            - text: Cookie Policy
+        - listitem [ref=e320]:
+          - link [ref=e321] [cursor=pointer]:
+            - /url: https://www.linkedin.com/legal/copyright-policy?trk=public_jobs_footer-copyright-policy
+            - text: Copyright Policy
+        - listitem [ref=e322]:
+          - link [ref=e323] [cursor=pointer]:
+            - /url: https://brand.linkedin.com/policies?trk=public_jobs_footer-brand-policy
+            - text: Brand Policy
+        - listitem [ref=e324]:
+          - link [ref=e325] [cursor=pointer]:
+            - /url: https://www.linkedin.com/psettings/guest-controls?trk=public_jobs_footer-guest-controls
+            - text: Guest Controls
+        - listitem [ref=e326]:
+          - link [ref=e327] [cursor=pointer]:
+            - /url: https://www.linkedin.com/legal/professional-community-policies?trk=public_jobs_footer-community-guide
+            - text: Community Guidelines
+        - listitem [ref=e328]:
+          - button [ref=e330]: Language
+  - dialog "Sign in to view more jobs" [active] [ref=e333]:
+    - button "Dismiss" [ref=e334] [cursor=pointer]:
+      - img [ref=e336]
+    - generic [ref=e339]:
+      - generic [ref=e340]:
+        - img [ref=e341]
+        - heading "Sign in to view more jobs" [level=2] [ref=e342]
+      - generic [ref=e343]:
+        - button "Continue with google" [ref=e346]:
+          - iframe [ref=e348]:
+            - button "Continue with Google. Opens in new tab" [ref=f6e3] [cursor=pointer]:
+              - generic [ref=f6e5]:
+                - img [ref=f6e8]
+                - generic [ref=f6e15]: Continue with Google
+        - button "Sign in with Email" [ref=e349] [cursor=pointer]:
+          - img [ref=e351]
+          - generic [ref=e353]: Sign in with Email
+        - paragraph [ref=e355]: or
+        - button "Continue with google" [ref=e357]:
+          - iframe [ref=e359]:
+            - button "Continue with Google. Opens in new tab" [ref=f7e3] [cursor=pointer]:
+              - generic [ref=f7e5]:
+                - img [ref=f7e7]
+                - generic [ref=f7e14]: Continue with Google
+        - paragraph [ref=e360]:
+          - text: New to LinkedIn?
+          - link "Join now" [ref=e361] [cursor=pointer]:
+            - /url: https://www.linkedin.com/signup/cold-join?source=jobs_registration&trk=public_jobs_contextual-sign-in-modal_join-link
+        - paragraph [ref=e362]:
+          - text: By clicking Continue to join or sign in, you agree to LinkedIn’s
+          - link "User Agreement" [ref=e363] [cursor=pointer]:
+            - /url: /legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement
+          - text: ","
+          - link "Privacy Policy" [ref=e364] [cursor=pointer]:
+            - /url: /legal/privacy-policy?trk=linkedin-tc_auth-button_privacy-policy
+          - text: ", and"
+          - link "Cookie Policy" [ref=e365] [cursor=pointer]:
+            - /url: /legal/cookie-policy?trk=linkedin-tc_auth-button_cookie-policy
+          - text: .

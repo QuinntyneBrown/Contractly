@@ -1,7 +1,11 @@
 using System.CommandLine;
+using System.CommandLine.Invocation;
 using Microsoft.Extensions.DependencyInjection;
 using Contractly.Commands.Apply;
+using Contractly.Commands.Match;
 using Contractly.Commands.Profile;
+using Contractly.Commands.Search;
+using Contractly.Commands.Watch;
 using Contractly.Services;
 
 namespace Contractly.Commands;
@@ -16,42 +20,37 @@ public static class CommandRegistration
         var rootCommand = new RootCommand("Contractly - Smart contract clause management CLI");
 
         var storage = serviceProvider.GetRequiredService<IStorageService>();
+        var searchService = serviceProvider.GetRequiredService<IJobSearchService>();
+        var matchingService = serviceProvider.GetRequiredService<IMatchingService>();
+        var httpClient = serviceProvider.GetRequiredService<HttpClient>();
 
-        rootCommand.AddCommand(CreateSearchCommand());
-        rootCommand.AddCommand(CreateMatchCommand());
+        rootCommand.AddCommand(CreateSearchCommand(searchService, storage));
+        rootCommand.AddCommand(MatchCommand.Create(storage, matchingService, httpClient));
         rootCommand.AddCommand(ProfileCommandGroup.Create(storage));
-        rootCommand.AddCommand(CreateWatchCommand());
+        rootCommand.AddCommand(WatchCommandGroup.Create(storage, searchService));
         rootCommand.AddCommand(ApplyCommandGroup.Create(storage));
 
         return rootCommand;
     }
 
-    private static Command CreateSearchCommand()
+    private static Command CreateSearchCommand(IJobSearchService searchService, IStorageService storage)
     {
-        var command = new Command("search", "Search for contract clauses");
-        command.SetHandler(() =>
+        var command = SearchCommand.Create();
+        command.SetHandler(async (InvocationContext context) =>
         {
-            Console.WriteLine("Search command executed.");
-        });
-        return command;
-    }
+            var console = context.Console;
+            var result = context.ParseResult;
 
-    private static Command CreateMatchCommand()
-    {
-        var command = new Command("match", "Match contract clauses against templates");
-        command.SetHandler(() =>
-        {
-            Console.WriteLine("Match command executed.");
-        });
-        return command;
-    }
-
-    private static Command CreateWatchCommand()
-    {
-        var command = new Command("watch", "Watch for contract changes");
-        command.SetHandler(() =>
-        {
-            Console.WriteLine("Watch command executed.");
+            context.ExitCode = await SearchCommand.ExecuteAsync(
+                searchService,
+                storage,
+                console,
+                keywords: result.GetValueForOption(SearchCommand.KeywordsOption),
+                location: result.GetValueForOption(SearchCommand.LocationOption)!,
+                type: result.GetValueForOption(SearchCommand.TypeOption)!,
+                remote: result.GetValueForOption(SearchCommand.RemoteOption)!,
+                minRate: result.GetValueForOption(SearchCommand.MinRateOption),
+                sources: result.GetValueForOption(SearchCommand.SourceOption));
         });
         return command;
     }

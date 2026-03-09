@@ -66,8 +66,11 @@ public class ProfileImportCommand
             return profile;
 
         // Parse name from first non-empty line: **Name**, # Name, or plain text
-        var firstLine = lines.FirstOrDefault(l => !string.IsNullOrWhiteSpace(l)) ?? string.Empty;
-        profile.Name = ExtractName(firstLine);
+        var firstLine = lines.FirstOrDefault(l => !string.IsNullOrWhiteSpace(l));
+        if (firstLine is not null)
+        {
+            profile.Name = ExtractName(firstLine);
+        }
 
         // Parse contact info from the second non-empty line
         var nonEmptyLines = lines.Where(l => !string.IsNullOrWhiteSpace(l)).ToArray();
